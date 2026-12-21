@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.vercel/
+stitch_landing.html
+stitch_tokens.js

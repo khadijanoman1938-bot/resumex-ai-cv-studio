@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESUMEX — Your Career Deserves A Different Look.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Spline+Sans+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- ==================== Top Editorial Navigation ==================== -->
+  <header class="navbar no-print">
+    <div class="nav-inner">
+      <a href="#home" class="brand" data-view="home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">RESUMEX</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-link active" data-view="home">Editorial Home</button>
+        <button type="button" class="nav-link" data-view="builder">Studio Builder</button>
+        <button type="button" class="nav-link" data-view="reviewer">Upload &amp; Review CV</button>
+        <button type="button" class="nav-link" data-view="templates">Editions</button>
+        <button type="button" class="nav-link" data-view="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-view="pricing">Pricing</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="api-pill-wrap" title="Paste Gemini (AIza...), OpenAI (sk-...), or NVIDIA (nvapi-...) API Key">
+          <input id="apiKeyInput" type="password" placeholder="API Key (AIza / nvapi / sk)" autocomplete="off" />
+          <span id="apiStatusBadge" class="api-badge">Local AI</span>
+        </div>
+        <button type="button" id="openKeyGuideBtn" class="btn btn-outline-sand btn-xs">Key Guide</button>
+        <button type="button" class="btn btn-tangerine btn-xs" data-view="builder">Craft Your Dossier</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================== VIEW 1: STITCH EDITORIAL LANDING ==================== -->
+    <section id="view-home" class="app-view active">
+      <!-- HERO SECTION: Dramatic Split-Layout on Midnight Plum -->
+      <div class="ed-hero">
+        <div class="ed-container ed-hero-grid">
+          <div class="ed-hero-left">
+            <span class="ed-status-badge">
+              <span class="dot-lime" aria-hidden="true"></span>
+              STUDIO EDITION 04 &mdash; 3D ARCHITECTURE
+            </span>
+            <h1 class="ed-display-xl">Your Career Deserves A Different Look.</h1>
+            <p class="ed-lead">
+              Discard sterile templates. RESUMEX composes sculptural 3D career dossiers with archival cotton paper
+              physics, dimensional typography, and an AI director calibrated for academic, software house, and
+              executive distinction.
+            </p>
+            <div class="ed-cta-row">
+              <button type="button" class="btn btn-tangerine btn-lg" data-view="reviewer">
+                Upload CV &amp; Get Templates
+              </button>
+              <button type="button" class="btn btn-outline-sand btn-lg" data-view="builder">
+                Build From Scratch
+              </button>
+            </div>
+
+            <div class="ed-telemetry-strip">
+              <div>
+                <strong>98.4%</strong>
+                <span>READABILITY INDEX</span>
+              </div>
+              <div>
+                <strong>320 GSM</strong>
+                <span>COTTON TEXTURE</span>
+              </div>
+              <div>
+                <strong>8+ GRIDS</strong>
+                <span>EDITORIAL FOLIOS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-hero-right">
+            <div class="ed-showcase-frame">
+              <img
+                src="/static/hero_3d_resume.jpg"
+                alt="Floating 3D layered warm sand cotton resume documents with burnt tangerine and acid lime studio lighting"
+                class="ed-showcase-img"
+              />
+              <div class="ed-showcase-bar">
+                <div class="ed-showcase-meta">
+                  <span id="hero-layer-badge" class="badge-lime-pill">98 / 100</span>
+                  <span id="hero-layer-caption" class="mono-caption">ARCHIVAL COTTON + DEBOSS</span>
+                </div>
+                <div class="ed-layer-btns">
+                  <button type="button" data-layer-btn="cotton" class="hero-layer-btn active">Paper</button>
+                  <button type="button" data-layer-btn="deboss" class="hero-layer-btn">Type</button>
+                  <button type="button" data-layer-btn="lighting" class="hero-layer-btn">Light</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Warm Sand Editorial Surface — Tactile Editions & Material Craft -->
+      <div class="ed-sand-section">
+        <div class="ed-container">
+          <div class="ed-sand-header">
+            <div>
+              <span class="mono-kicker-dark">01 &mdash; MATERIAL ARCHITECTURE</span>
+              <h2 class="ed-display-lg dark">Archival Paper Meets Dimensional Type.</h2>
+            </div>
+            <p class="ed-sand-desc">
+              Flat monochrome PDFs vanish in executive pipelines. RESUMEX treats your career history as a
+              museum-grade monograph &mdash; tactile cotton grain, sculptural tab geometry, and rigorous typographic
+              hierarchy.
+            </p>
+          </div>
+
+          <div class="ed-craft-grid">
+            <div class="ed-craft-left">
+              <div class="ed-img-card">
+                <img
+                  src="/static/resume_edition_monograph.jpg"
+                  alt="3D isometric render of an archival warm sand cotton resume dossier"
+                />
+              </div>
+              <div class="ed-orchid-card" data-view="templates" role="button" tabindex="0">
+                <span class="mono-kicker-light">EDITION 04 &mdash; FEATURED FOLIO</span>
+                <h3>Architectural Monograph</h3>
+                <p>Asymmetric two-column composition with burnt tangerine index tabs, engineered for principal engineers, researchers, and directors.</p>
+              </div>
+            </div>
+
+            <div class="ed-craft-cards">
+              <article class="ed-sand-card">
+                <span class="mono-kicker-dark">PHYSICAL SIMULATION</span>
+                <h3>320gsm Cotton Stock</h3>
+                <p>Micro-embossed fiber textures and crisp ink absorption give digital portfolios the physical authority of letterpress stationery.</p>
+              </article>
+              <article class="ed-sand-card">
+                <span class="mono-kicker-dark">TYPOGRAPHIC DEPTH</span>
+                <h3>Sculptural Serif Scale</h3>
+                <p>High-contrast Crimson Pro headlines paired with Commissioner body prose ensure effortless scanning by both humans and ATS parsers.</p>
+              </article>
+              <article class="ed-sand-card">
+                <span class="mono-kicker-dark">CHIAROSCURO STAGING</span>
+                <h3>Tangerine &amp; Lime Lighting</h3>
+                <p>Interactive 3D previews cast directional burnt orange and acid lime rim light across layered career milestones.</p>
+              </article>
+              <article class="ed-sand-card">
+                <span class="mono-kicker-dark">DUAL OUTPUT</span>
+                <h3>Upload &amp; Instant PDF</h3>
+                <p>Upload any existing PDF/DOCX CV to receive multi-track recommendations and 8 live templates ready for exact A4 PDF export.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Midnight Plum Showcase — Sculptural 3D AI Assistant -->
+      <div class="ed-plum-section">
+        <div class="ed-container ed-sculptor-grid">
+          <div class="ed-sculptor-img-wrap">
+            <img
+              src="/static/ai_sculptural_object.jpg"
+              alt="Sculptural 3D AI assistant object with interlocking matte midnight plum and warm sand rings"
+            />
+          </div>
+
+          <div class="ed-sculptor-content">
+            <span class="mono-kicker-lime">02 &mdash; SCULPTURAL AI DIRECTOR</span>
+            <h2 class="ed-display-lg">An Intelligence With Physical Form.</h2>
+            <p class="ed-plum-lead">
+              No generic chat sidebar. The RESUMEX AI Sculptor audits structural rhythm, executive voice, and
+              visual density in real time &mdash; surfacing Acid Lime precision scores directly on your manuscript.
+            </p>
+
+            <div class="ed-mode-tabs" role="tablist" aria-label="AI Sculptor Modes">
+              <button type="button" role="tab" aria-selected="true" data-ai-mode="narrative" class="ai-mode-btn active">Executive Narrative</button>
+              <button type="button" role="tab" aria-selected="false" data-ai-mode="hierarchy" class="ai-mode-btn">Visual Hierarchy</button>
+              <button type="button" role="tab" aria-selected="false" data-ai-mode="impact" class="ai-mode-btn">Quantified Impact</button>
+            </div>
+
+            <article class="ed-telemetry-card">
+              <div class="ed-telemetry-top">
+                <h3 id="ai-card-title">Executive Narrative Calibration</h3>
+                <span id="ai-card-score" class="badge-lime-pill">96.4 SCORE</span>
+              </div>
+              <p id="ai-card-body">
+                Replaces passive responsibility lists with decisive architectural outcomes. Trims redundant phrasing by
+                28% while preserving domain authority.
+              </p>
+              <div class="ed-telemetry-foot">
+                <span id="ai-card-telemetry" class="mono-kicker-lime">DENSITY: OPTIMAL &mdash; 412 WORDS</span>
+                <button type="button" class="btn-link-tangerine" data-view="reviewer">
+                  Run Live Critique &rarr;
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: Closing Editorial Invitation on Warm Sand -->
+      <div class="ed-sand-cta">
+        <div class="ed-container ed-cta-center">
+          <span class="mono-kicker-dark">PRIVATE STUDIO ACCESS</span>
+          <h2 class="ed-display-lg dark">Compose An Artifact They Cannot Ignore.</h2>
+          <p class="ed-sand-desc">
+            Begin with your existing manuscript or start from a blank cotton folio. Every layer, margin, and AI score
+            stays under your artistic command.
+          </p>
+          <div class="ed-cta-row center">
+            <button type="button" class="btn btn-tangerine btn-lg" data-view="builder">
+              Enter RESUMEX Studio
+            </button>
+            <button type="button" class="btn btn-outline-dark btn-lg" data-view="reviewer">
+              Upload Existing CV
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDIO BUILDER WORKSPACE ==================== -->
+    <section id="view-builder" class="app-view">
+      <div class="ed-container workspace-pad">
+        <div class="workspace-topbar no-print">
+          <div>
+            <span class="mono-kicker-lime">ATELIER WORKBENCH</span>
+            <h2 class="ed-headline-md">3D Career Dossier Builder</h2>
+          </div>
+          <div class="workspace-top-actions">
+            <button type="button" id="loadSampleBtn" class="btn btn-outline-sand btn-sm">Load Sample</button>
+            <button type="button" id="saveToDashBtn" class="btn btn-outline-sand btn-sm">Save Draft</button>
+            <button type="button" id="downloadPdfBtn" class="btn btn-tangerine btn-sm">Download Exact PDF</button>
+            <button type="button" id="printPdfBtn" class="btn btn-outline-sand btn-sm">Print</button>
+          </div>
+        </div>
+
+        <div class="builder-3col">
+          <!-- Left Sidebar -->
+          <aside class="builder-sidebar ed-card-plum no-print">
+            <div class="sidebar-block">
+              <label for="trackSelect" class="field-label">Target Industry / CV Track</label>
+              <select id="trackSelect" class="ed-input">
+                <option value="software_house">Software House &amp; Tech</option>
+                <option value="academic">Academic &amp; Research (MS/PhD)</option>
+                <option value="corporate_business">Corporate &amp; Business</option>
+                <option value="engineering_industrial">Engineering &amp; Industrial</option>
+                <option value="medical_healthcare">Medical &amp; Healthcare</option>
+                <option value="creative_design">Creative &amp; Design</option>
+                <option value="fresh_graduate">Fresh Graduate / Entry-Level</option>
+                <option value="executive_leadership">Executive &amp; Leadership</option>
+                <option value="custom">Custom Role / Field...</option>
+              </select>
+              <input id="customTrackInput" type="text" class="ed-input hidden" style="margin-top:8px;" placeholder="Enter custom role (e.g. Robotics Engineer)" />
+            </div>
+
+            <div class="sidebar-block">
+              <div class="field-label">Drag to Reorder Sections</div>
+              <ul id="sectionOrderList" class="dnd-list">
+                <li class="dnd-item" draggable="true" data-sec="summary"><span>&#8942;&#8942;</span> Summary / Profile</li>
+                <li class="dnd-item" draggable="true" data-sec="skills"><span>&#8942;&#8942;</span> Skills &amp; Stack</li>
+                <li class="dnd-item" draggable="true" data-sec="experience"><span>&#8942;&#8942;</span> Experience</li>
+                <li class="dnd-item" draggable="true" data-sec="projects"><span>&#8942;&#8942;</span> Projects</li>
+                <li class="dnd-item" draggable="true" data-sec="education"><span>&#8942;&#8942;</span> Education</li>
+                <li class="dnd-item" draggable="true" data-sec="publications"><span>&#8942;&#8942;</span> Publications &amp; Awards</li>
+              </ul>
+            </div>
+
+            <form id="cvForm" class="cv-form">
+              <div class="form-group-title">Personal Information</div>
+              <input id="fullName" type="text" class="ed-input" placeholder="Full Name" />
+              <input id="headline" type="text" class="ed-input" placeholder="Target Headline / Title" />
+              <div class="two-col">
+                <input id="email" type="email" class="ed-input" placeholder="Email" />
+                <input id="phone" type="text" class="ed-input" placeholder="Phone (+92 300 0000000)" />
+              </div>
+              <div class="two-col">
+                <input id="location" type="text" class="ed-input" placeholder="Location" />
+                <input id="links" type="text" class="ed-input" placeholder="GitHub, LinkedIn, Portfolio" />
+              </div>
+
+              <div class="form-group-title">Summary &amp; Background</div>
+              <textarea id="summaryNotes" rows="3" class="ed-input" placeholder="Career objective or rough notes..."></textarea>
+              <textarea id="education" rows="3" class="ed-input" placeholder="Education (Degree, University, GPA, Thesis)..."></textarea>
+              <textarea id="experience" rows="4" class="ed-input" placeholder="Experience (Role, Company, Dates, Achievements)..."></textarea>
+              <textarea id="projects" rows="3" class="ed-input" placeholder="Projects (Name, Tech Stack, Impact)..."></textarea>
+              <textarea id="skills" rows="2" class="ed-input" placeholder="Skills (comma-separated)..."></textarea>
+              <textarea id="publicationsAwards" rows="2" class="ed-input" placeholder="Publications, Certifications &amp; Awards..."></textarea>
+
+              <button type="submit" id="generateCvBtn" class="btn btn-tangerine btn-full">
+                Generate Tailored CV with AI
+              </button>
+              <span id="builderStatus" class="status-text" role="status"></span>
+            </form>
+          </aside>
+
+          <!-- Center Preview -->
+          <div class="builder-center">
+            <div class="template-bar ed-card-plum no-print">
+              <span class="mono-caption">OVERLEAF TEMPLATES</span>
+              <div class="tpl-pills" role="group" aria-label="Overleaf Resume Templates">
+                <button type="button" class="tpl-btn active" data-template="overleaf-sb2nov">Sir's Format</button>
+                <button type="button" class="tpl-btn" data-template="overleaf-curve">CurVe Academic</button>
+                <button type="button" class="tpl-btn" data-template="overleaf-split">Clean Split</button>
+                <button type="button" class="tpl-btn" data-template="overleaf-classic-blue">Classic Blue</button>
+                <button type="button" class="tpl-btn" data-template="overleaf-jane">Clean Tech</button>
+              </div>
+            </div>
+
+            <div class="paper-3d-frame">
+              <article id="cvPaper" class="cv-paper tpl-overleaf-sb2nov" aria-label="Live Resume Preview">
+                <div class="cv-empty-state">
+                  <div class="empty-orb" aria-hidden="true"></div>
+                  <h3>Archival Resume Canvas</h3>
+                  <p>Start typing on the left or click <strong>Load Sample</strong> to preview your dossier in real time.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right AI Copilot -->
+          <aside class="builder-assistant ed-card-plum no-print">
+            <div class="assistant-header">
+              <span class="dot-lime" aria-hidden="true"></span>
+              <div>
+                <h3>AI Director</h3>
+                <small>Live Score &amp; Tailoring</small>
+              </div>
+            </div>
+
+            <div class="score-card-3d">
+              <div class="score-circle" id="builderScoreCircle">--</div>
+              <div>
+                <strong>ATS &amp; Rhythm</strong>
+                <p id="builderScoreLabel" class="muted">Enter details or generate with AI to compute live score.</p>
+              </div>
+            </div>
+
+            <div class="assistant-block">
+              <h4>Active Track Guidance</h4>
+              <p id="activeTrackHint" class="muted">
+                Software House &amp; Tech: Prioritize quantified engineering impact, categorized stack, and GitHub links.
+              </p>
+            </div>
+
+            <div id="tailoringNotesBox" class="assistant-block hidden">
+              <h4>AI Tailoring Notes</h4>
+              <ul id="tailoringNotesList" class="notes-list"></ul>
+            </div>
+
+            <div class="assistant-block">
+              <button type="button" class="btn btn-outline-sand btn-sm btn-full" data-view="reviewer">
+                Upload Existing CV for Deep Audit
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: AI CV REVIEWER + 8 LIVE TEMPLATES ==================== -->
+    <section id="view-reviewer" class="app-view">
+      <div class="ed-container workspace-pad reviewer-shell">
+        <div class="ed-card-plum upload-card">
+          <div class="section-head left">
+            <span class="mono-kicker-lime">MULTI-TRACK DIAGNOSTIC</span>
+            <h2 class="ed-headline-md">Upload Your CV &amp; Select From 8 Live Templates</h2>
+            <p class="muted">Upload a <code>.pdf</code>, <code>.docx</code>, or <code>.txt</code> CV (or paste text) to get industry recommendations across Academic, Software House, Corporate, and Fresh Graduate tracks — plus 8 auto-filled CV templates ready to download.</p>
+          </div>
+
+          <form id="reviewForm" class="review-form">
+            <div class="upload-grid">
+              <label for="cvFileInput" class="dropzone" id="dropzone">
+                <input id="cvFileInput" type="file" accept=".pdf,.docx,.txt,.md" hidden />
+                <div class="drop-orb" aria-hidden="true">&#8679;</div>
+                <span class="dropzone-title">Drop your CV file here or click to browse</span>
+                <span id="selectedFileName" class="dropzone-sub">Supports PDF, DOCX, TXT (max 10 MB)</span>
+              </label>
+
+              <div class="field">
+                <label for="cvPasteInput" class="field-label">Or Paste CV Text Directly</label>
+                <textarea id="cvPasteInput" rows="6" class="ed-input" placeholder="Paste your existing CV text here..."></textarea>
+              </div>
+            </div>
+
+            <div class="review-controls">
+              <div class="inline-field">
+                <label for="preferredTrackSelect" class="field-label">Target Improved CV Draft:</label>
+                <select id="preferredTrackSelect" class="ed-input">
+                  <option value="software_house">Software House &amp; Tech</option>
+                  <option value="academic">Academic &amp; Research (MS/PhD)</option>
+                  <option value="corporate_business">Corporate &amp; Business</option>
+                  <option value="engineering_industrial">Engineering &amp; Industrial</option>
+                  <option value="medical_healthcare">Medical &amp; Healthcare</option>
+                  <option value="creative_design">Creative &amp; Design</option>
+                  <option value="fresh_graduate">Fresh Graduate / Entry-Level</option>
+                  <option value="executive_leadership">Executive &amp; Leadership</option>
+                  <option value="custom">Custom Role / Industry...</option>
+                </select>
+                <input id="reviewCustomTrackInput" type="text" class="ed-input hidden" placeholder="Custom role..." />
+              </div>
+
+              <div class="review-actions">
+                <span id="reviewStatus" class="status-text" role="status"></span>
+                <button type="submit" id="analyzeCvBtn" class="btn btn-tangerine">
+                  Convert to 5 Overleaf Templates
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="analysisResults" class="analysis-results hidden">
+          <div class="verdict-card ed-card-plum">
+            <div>
+              <div class="verdict-badges">
+                <span id="bestFitBadge" class="badge-lime-pill">Best Fit: —</span>
+                <span id="candidateNameBadge" class="mono-caption"></span>
+              </div>
+              <h3 class="ed-title-lg">AI Evaluation Summary</h3>
+              <p id="verdictText" class="muted"></p>
+            </div>
+            <div class="score-dial-lg">
+              <span id="overallScoreValue">—</span>
+              <small>Overall Score</small>
+            </div>
+          </div>
+
+          <div class="section-heading-row">
+            <div>
+              <h3 class="ed-title-lg">Track-Specific Recommendations</h3>
+              <p class="muted">Compare how your CV performs across different industries and academic tracks</p>
+            </div>
+            <button type="button" id="applyImprovedCvBtn" class="btn btn-outline-sand btn-sm">
+              Open Improved CV in Studio Builder
+            </button>
+          </div>
+
+          <div id="tracksComparison" class="tracks-comparison"></div>
+
+          <div class="two-col-insights">
+            <div class="ed-card-plum insight-card">
+              <h4>Observed Strengths</h4>
+              <ul id="strengthsList" class="rec-list"></ul>
+            </div>
+            <div class="ed-card-plum insight-card">
+              <h4>Missing or Weak Sections</h4>
+              <ul id="gapsList" class="rec-list"></ul>
+            </div>
+          </div>
+
+          <div class="ed-card-plum rewrites-card">
+            <h4>Suggested Bullet Point Rewrites (Before &rarr; After)</h4>
+            <div id="rewritesContainer" class="rewrites-list"></div>
+          </div>
+
+          <!-- Instant Ready-Made Improved CV Templates Grid + Preview -->
+          <div id="reviewerCvSection" class="reviewer-cv-section">
+            <div class="section-heading-row">
+              <div>
+                <span class="mono-kicker-lime">5 MOST POPULAR OVERLEAF FREE TEMPLATES</span>
+                <h3 class="ed-headline-md">Choose Your Overleaf Template &amp; Download (Full CV)</h3>
+                <p class="muted">Every Overleaf template below preserves 100% of your uploaded CV without summarizing. Pick an accent color, click any template, and download.</p>
+              </div>
+              <div class="color-swatch-bar" id="reviewerColorSwatches" role="group" aria-label="CV Accent Color">
+                <span class="mono-caption">COLOR</span>
+                <button type="button" class="swatch active" data-color="#0d9488" style="background:#0d9488" title="Teal"></button>
+                <button type="button" class="swatch" data-color="#28152F" style="background:#28152F" title="Midnight Plum"></button>
+                <button type="button" class="swatch" data-color="#F07845" style="background:#F07845" title="Burnt Tangerine"></button>
+                <button type="button" class="swatch" data-color="#1e3a8a" style="background:#1e3a8a" title="Navy"></button>
+                <button type="button" class="swatch" data-color="#1e293b" style="background:#1e293b" title="Charcoal"></button>
+                <button type="button" class="swatch" data-color="#059669" style="background:#059669" title="Emerald"></button>
+                <button type="button" class="swatch" data-color="#dc2626" style="background:#dc2626" title="Crimson"></button>
+                <button type="button" class="swatch" data-color="#78716c" style="background:#78716c" title="Warm Taupe"></button>
+              </div>
+            </div>
+
+            <div id="reviewerTemplatesGrid" class="live-tpl-grid"></div>
+
+            <div class="section-heading-row" style="margin-top:8px;">
+              <div>
+                <span class="mono-caption">SELECTED OVERLEAF TEMPLATE PREVIEW</span>
+                <h4 id="selectedTplTitle" style="margin:2px 0 0;">Overleaf Academic (sb2nov / Sir's Format)</h4>
+              </div>
+              <div class="workspace-top-actions">
+                <button type="button" id="reviewerDownloadPdfBtn" class="btn btn-tangerine btn-sm">Download Selected CV (PDF)</button>
+                <button type="button" id="reviewerPrintBtn" class="btn btn-outline-sand btn-sm">Print</button>
+              </div>
+            </div>
+
+            <div class="paper-3d-frame">
+              <article id="reviewerCvPaper" class="cv-paper tpl-overleaf-sb2nov" aria-label="Improved CV Preview"></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: EDITIONS / TEMPLATES GALLERY ==================== -->
+    <section id="view-templates" class="app-view">
+      <div class="ed-container workspace-pad">
+        <div class="section-head">
+          <span class="mono-kicker-lime">EDITORIAL FOLIO GALLERY</span>
+          <h2 class="ed-display-lg">Archival Resume Editions</h2>
+          <p class="muted">Select any edition below to open it directly inside the RESUMEX Studio Builder.</p>
+        </div>
+
+        <div class="templates-gallery">
+          <article class="tpl-showcase ed-card-plum" data-pick-template="teal-sidebar" data-pick-track="software_house">
+            <div class="tpl-mockup-3d"><div class="m-bar"></div><div class="m-head"></div><div class="m-line"></div><div class="m-line short"></div></div>
+            <h3>Colored Sidebar</h3>
+            <p>High-contrast sidebar with clean main column for tech &amp; product roles.</p>
+            <button type="button" class="btn btn-tangerine btn-sm use-tpl-btn">Use Edition</button>
+          </article>
+          <article class="tpl-showcase ed-card-plum" data-pick-template="charcoal-sidebar" data-pick-track="corporate_business">
+            <div class="tpl-mockup-3d"><div class="m-banner"></div><div class="m-line"></div><div class="m-line short"></div></div>
+            <h3>Charcoal Sidebar</h3>
+            <p>Structured dark sidebar engineered for corporate &amp; analytical leaders.</p>
+            <button type="button" class="btn btn-tangerine btn-sm use-tpl-btn">Use Edition</button>
+          </article>
+          <article class="tpl-showcase ed-card-plum" data-pick-template="navy-banner" data-pick-track="academic">
+            <div class="tpl-mockup-3d"><div class="m-banner"></div><div class="m-line"></div><div class="m-line"></div></div>
+            <h3>Top Banner</h3>
+            <p>Commanding full-bleed header for Academic, MS/PhD, and senior dossiers.</p>
+            <button type="button" class="btn btn-tangerine btn-sm use-tpl-btn">Use Edition</button>
+          </article>
+          <article class="tpl-showcase ed-card-plum" data-pick-template="framed-border" data-pick-track="creative_design">
+            <div class="tpl-mockup-3d"><div class="m-head"></div><div class="m-rule"></div><div class="m-line"></div></div>
+            <h3>Framed Two-Column</h3>
+            <p>Museum-framed architectural border for designers and creative directors.</p>
+            <button type="button" class="btn btn-tangerine btn-sm use-tpl-btn">Use Edition</button>
+          </article>
+          <article class="tpl-showcase ed-card-plum" data-pick-template="minimal-rule" data-pick-track="fresh_graduate">
+            <div class="tpl-mockup-3d"><div class="m-head center"></div><div class="m-rule"></div><div class="m-line"></div></div>
+            <h3>Minimalist Rule</h3>
+            <p>Centered classical typography with crisp horizontal rules for ATS clarity.</p>
+            <button type="button" class="btn btn-tangerine btn-sm use-tpl-btn">Use Edition</button>
+          </article>
+          <article class="tpl-showcase ed-card-plum" data-pick-template="dark-header" data-pick-track="executive_leadership">
+            <div class="tpl-mockup-3d"><div class="m-banner"></div><div class="m-line"></div><div class="m-line short"></div></div>
+            <h3>Executive Dark</h3>
+            <p>Midnight obsidian header with accent rule for directors and founders.</p>
+            <button type="button" class="btn btn-tangerine btn-sm use-tpl-btn">Use Edition</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="app-view">
+      <div class="ed-container workspace-pad">
+        <div class="section-head left">
+          <span class="mono-kicker-lime">WORKSPACE OVERVIEW</span>
+          <h2 class="ed-headline-md">Your Dossier Dashboard</h2>
+        </div>
+
+        <div class="dash-stats">
+          <div class="ed-card-plum dash-stat-card"><small>Saved Drafts</small><strong id="dashDraftCount">0</strong></div>
+          <div class="ed-card-plum dash-stat-card"><small>Last AI Score</small><strong id="dashLastScore">—</strong></div>
+          <div class="ed-card-plum dash-stat-card"><small>Active Edition</small><strong id="dashActiveTpl">Colored Sidebar</strong></div>
+        </div>
+        <div id="dashDraftsList" class="dash-drafts-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: PRICING ==================== -->
+    <section id="view-pricing" class="app-view">
+      <div class="ed-container workspace-pad">
+        <div class="section-head">
+          <span class="mono-kicker-lime">STUDIO MEMBERSHIP</span>
+          <h2 class="ed-display-lg">Editorial Tiers</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="pricing-card ed-card-plum">
+            <span class="plan-name">Atelier Free</span>
+            <div class="plan-price">$0<span>/mo</span></div>
+            <ul class="plan-features">
+              <li>Built-in Local AI + Custom API Key</li>
+              <li>All 9+ Industry CV Tracks</li>
+              <li>8 Live Templates &amp; Exact A4 PDF</li>
+            </ul>
+            <button type="button" class="btn btn-outline-sand btn-full" data-view="builder">Start Free</button>
+          </article>
+          <article class="pricing-card ed-card-plum featured">
+            <span class="badge-lime-pill">RECOMMENDED</span>
+            <span class="plan-name">Pro Sculptor</span>
+            <div class="plan-price">$12<span>/mo</span></div>
+            <ul class="plan-features">
+              <li>Everything in Atelier Free</li>
+              <li>Unlimited Cloud Dossier Versions</li>
+              <li>Multi-Track Score History</li>
+            </ul>
+            <button type="button" class="btn btn-tangerine btn-full" data-view="builder">Enter Pro Studio</button>
+          </article>
+          <article class="pricing-card ed-card-plum">
+            <span class="plan-name">University &amp; Team</span>
+            <div class="plan-price">$29<span>/mo</span></div>
+            <ul class="plan-features">
+              <li>Batch Student CV Auditing</li>
+              <li>Custom Institutional Folios</li>
+              <li>Priority LLM Routing</li>
+            </ul>
+            <button type="button" class="btn btn-outline-sand btn-full" data-view="builder">Contact Atelier</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Minimal Editorial Footer ==================== -->
+  <footer class="footer no-print">
+    <div class="ed-container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">RESUMEX</span>
+        <span class="mono-caption">&mdash; LUXURY CAREER STUDIO</span>
+      </div>
+      <span class="mono-caption">&copy; 2026 RESUMEX ATELIER. ALL RIGHTS RESERVED.</span>
+    </div>
+  </footer>
+
+  <!-- API Key Guide Modal -->
+  <dialog id="keyGuideModal" class="modal">
+    <div class="modal-card ed-card-plum">
+      <div class="modal-head">
+        <h3>API Key Guide (Optional)</h3>
+        <button type="button" id="closeKeyGuideBtn" class="btn btn-outline-sand btn-xs">Close</button>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">RESUMEX works automatically with its built-in Local AI Engine even without an API key. For cloud LLM enhancement, paste any of:</p>
+      <ol class="guide-steps">
+        <li><strong>NVIDIA NIM:</strong> <code>nvapi-...</code> from build.nvidia.com (uses <code>qwen/qwen2.5-72b-instruct</code>)</li>
+        <li><strong>Google Gemini:</strong> <code>AIza...</code> from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a></li>
+        <li><strong>OpenAI:</strong> <code>sk-...</code> from platform.openai.com</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
