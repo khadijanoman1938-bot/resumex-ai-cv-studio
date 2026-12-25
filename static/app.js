@@ -12,11 +12,11 @@
   };
 
   const REVIEWER_TEMPLATES = [
-    { key: "overleaf-sb2nov", label: "Sir's Format (Overleaf sb2nov)" },
-    { key: "overleaf-curve", label: "CurVe Academic (Numbered)" },
-    { key: "overleaf-split", label: "Clean Split (Two-Column)" },
-    { key: "overleaf-classic-blue", label: "Classic Blue Serif" },
-    { key: "overleaf-jane", label: "Clean Tech (Jane Style)" },
+    { key: "overleaf-sb2nov", label: "Academic Classic" },
+    { key: "overleaf-curve", label: "Academic Numbered" },
+    { key: "overleaf-split", label: "Modern Split" },
+    { key: "overleaf-classic-blue", label: "Classic Serif" },
+    { key: "overleaf-jane", label: "Modern Tech" },
   ];
 
   const SIDEBAR_TEMPLATES = new Set([
@@ -859,7 +859,7 @@
         reviewerCvPaper.style.setProperty("--cv-accent", reviewerAccentColor);
       }
       analysisResults.classList.remove("hidden");
-      reviewStatus.textContent = "Full CV converted to all 5 Overleaf templates below.";
+      reviewStatus.textContent = "Your CV has been converted to all 5 templates below.";
     } catch (err) {
       reviewStatus.textContent = err.message;
       reviewStatus.classList.add("error");

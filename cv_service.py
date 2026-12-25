@@ -338,17 +338,18 @@ def _extract_sections_from_cv_text(cv_text: str) -> dict[str, Any]:
     headline = raw_second if raw_second and len(raw_second) < 90 and "@" not in raw_second and "http" not in raw_second else "Professional Candidate"
 
     known_headers = {
-        "education": ("education", "academic qualification"),
-        "academic_awards": ("academic awards", "awards/honors", "honors", "awards"),
-        "experience": ("experience", "employment", "work history"),
-        "research_projects": ("research projects", "selected projects", "projects"),
-        "skills": ("skills & tools", "technical skills", "skills", "technologies"),
-        "journal_publications": ("journal publications", "publications"),
+        "education": ("education", "academic qualification", "academic background"),
+        "academic_awards": ("academic awards", "awards/honors", "honors", "awards", "achievements", "certifications", "licenses"),
+        "experience": ("experience", "work experience", "employment", "work history", "professional experience", "internships"),
+        "research_projects": ("research projects", "selected projects", "academic projects", "projects"),
+        "skills": ("skills & tools", "technical skills", "core competencies", "skills", "technologies", "tools"),
+        "journal_publications": ("journal publications", "publications", "research publications"),
         "conference_proceedings": ("conference proceedings", "conferences"),
-        "grants": ("research projects and grants", "grants"),
+        "grants": ("research projects and grants", "grants", "funding"),
         "reviewer_tpc": ("reviewer/tpc member", "reviewer", "tpc member"),
+        "languages": ("languages",),
         "references": ("references",),
-        "summary": ("summary", "objective", "profile", "about"),
+        "summary": ("summary", "professional summary", "career objective", "objective", "profile", "about me", "about"),
     }
 
     sections_ordered: list[dict[str, Any]] = []
@@ -409,6 +410,46 @@ def _extract_sections_from_cv_text(cv_text: str) -> dict[str, Any]:
     }
 
 
+def _build_exact_cv_from_parsed(
+    parsed: dict[str, Any],
+    preferred_track: str,
+    custom_track: str,
+    note_reason: str = "",
+) -> dict[str, Any]:
+    """Build a template-ready CV dict preserving 100% of the uploaded CV's exact content."""
+    buckets = parsed["buckets"]
+    skill_tokens = [s.strip() for s in re.split(r"[,|\n]+", " ".join(buckets.get("skills", []))) if len(s.strip()) > 1]
+    pub_items = (
+        buckets.get("academic_awards", [])
+        + buckets.get("journal_publications", [])
+        + buckets.get("conference_proceedings", [])
+    )
+    return {
+        "track": preferred_track if preferred_track in TRACK_DESCRIPTIONS else "academic",
+        "full_name": parsed["candidate_name"],
+        "headline": custom_track.strip() if preferred_track == "custom" and custom_track.strip() else parsed["headline"],
+        "contact": {
+            "email": parsed["email"],
+            "phone": parsed["phone"],
+            "location": "",
+            "links": parsed["links"],
+        },
+        "summary": " ".join(buckets.get("summary", [])),
+        "research_interests": [],
+        "education": [{"degree": ln, "institution": "", "period": "", "details": []} for ln in buckets.get("education", [])],
+        "experience": [{"role": "Experience", "organization": "", "period": "", "bullets": list(buckets.get("experience", []))}]
+        if buckets.get("experience")
+        else [],
+        "projects": [{"name": "Projects", "tech_or_context": "", "bullets": list(buckets.get("research_projects", []))}]
+        if buckets.get("research_projects")
+        else [],
+        "publications_and_awards": pub_items,
+        "skills": [{"category": "Skills & Tools", "items": skill_tokens}] if skill_tokens else [],
+        "custom_sections": parsed.get("sections_ordered", []),
+        "tailoring_notes": [note_reason] if note_reason else ["Converted uploaded CV accurately with all original sections preserved."],
+    }
+
+
 def _local_analyze_cv(cv_text: str, preferred_track: str, custom_track: str, note_reason: str = "") -> dict[str, Any]:
     """Analyze uploaded CV locally and produce multi-track recommendations + improved CV."""
     parsed = _extract_sections_from_cv_text(cv_text)
@@ -454,7 +495,7 @@ def _local_analyze_cv(cv_text: str, preferred_track: str, custom_track: str, not
         gaps.append("Add measurable outcomes (e.g., %, time saved, users served) to bullet points.")
     if not has_thesis_or_pub:
         gaps.append("Missing CGPA, thesis topic, or research/publications for Academic applications.")
-    if not buckets["summary"]:
+    if not buckets.get("summary"):
         gaps.append("Add a sharp 2-3 line Career Summary at the top tailored to your target role.")
 
     raw_bullets = (buckets.get("experience", []) + buckets.get("research_projects", []))[:3]
@@ -467,28 +508,7 @@ def _local_analyze_cv(cv_text: str, preferred_track: str, custom_track: str, not
         for b in raw_bullets
     ]
 
-    skill_tokens = [s.strip() for s in re.split(r"[,|\n]+", " ".join(buckets.get("skills", []))) if len(s.strip()) > 1]
-    pub_items = buckets.get("academic_awards", []) + buckets.get("journal_publications", []) + buckets.get("conference_proceedings", [])
-    improved_cv = {
-        "track": preferred_track if preferred_track in TRACK_DESCRIPTIONS else "academic",
-        "full_name": parsed["candidate_name"],
-        "headline": custom_track.strip() if preferred_track == "custom" and custom_track.strip() else parsed["headline"],
-        "contact": {
-            "email": parsed["email"],
-            "phone": parsed["phone"],
-            "location": "",
-            "links": parsed["links"],
-        },
-        "summary": " ".join(buckets.get("summary", [])),
-        "research_interests": [],
-        "education": [{"degree": ln, "institution": "", "period": "", "details": []} for ln in buckets.get("education", [])],
-        "experience": [{"role": "Experience", "organization": "", "period": "", "bullets": [_polish_bullet(x) for x in buckets.get("experience", [])]}] if buckets.get("experience") else [],
-        "projects": [{"name": "Research & Technical Projects", "tech_or_context": "", "bullets": [_polish_bullet(x) for x in buckets.get("research_projects", [])]}] if buckets.get("research_projects") else [],
-        "publications_and_awards": pub_items,
-        "skills": [{"category": "Skills & Tools", "items": skill_tokens}] if skill_tokens else [],
-        "custom_sections": parsed.get("sections_ordered", []),
-        "tailoring_notes": [note_reason] if note_reason else ["Converted full CV with every original section preserved."],
-    }
+    improved_cv = _build_exact_cv_from_parsed(parsed, preferred_track, custom_track, note_reason)
 
     return {
         "detected_profile": {
@@ -728,6 +748,10 @@ CV TEXT:
 {cv_text[:18000]}
 """
     try:
-        return await _call_gemini_json(prompt, api_key)
+        llm_result = await _call_gemini_json(prompt, api_key)
+        parsed = _extract_sections_from_cv_text(cv_text)
+        # Preserve 100% of the uploaded CV's exact original sections & content in template output
+        llm_result["improved_cv"] = _build_exact_cv_from_parsed(parsed, preferred_track, custom_track)
+        return llm_result
     except CVServiceError as exc:
         return _local_analyze_cv(cv_text, preferred_track, custom_track, f"Cloud API unavailable ({exc.message[:80]}). Analyzed using Built-in Local AI Engine.")
